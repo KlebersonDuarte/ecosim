@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ecosim"
+version = "0.1.0"
+description = "A didactic 2D ecosystem simulator: animals move, feed, reproduce and die over discrete generations."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Kleberson Duarte" }]
+keywords = ["simulation", "ecosystem", "cellular-automata", "pygame"]
+
+dependencies = [
+    "pygame-ce>=2.5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+ecosim = "ecosim.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ecosim"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
